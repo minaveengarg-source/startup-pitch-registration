@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Startup Pitch Competition — Register</title>
+
+<!-- Google Fonts: Space Grotesk for display/headings, Inter for body & form text -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS
+   A pitch night reads like an event ticket, so the whole form is built as
+   one: dark "stage" background, a torn-edge ticket card, and a gold accent
+   that stands in for the spotlight / stage light.
+   ========================================================================== */
+:root{
+  --ink:        #12141c;   /* page / stage background   */
+  --card:       #1b1e29;   /* ticket card background     */
+  --card-line:  #2a2e3d;   /* hairlines, dividers, borders */
+  --gold:       #ffb627;   /* primary accent / CTA        */
+  --violet:     #7c5cfc;   /* secondary accent / focus    */
+  --success:    #3ecf8e;   /* success state                */
+  --error:      #ff6b6b;   /* error state                  */
+  --text:       #f5f3ef;   /* primary text on dark bg      */
+  --muted:      #9aa0ae;   /* secondary / helper text      */
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  --radius: 18px;
+}
+
+/* ==========================================================================
+   2. RESET / BASE
+   ========================================================================== */
+*{ box-sizing: border-box; margin:0; padding:0; }
+
+html{ -webkit-text-size-adjust:100%; }
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(124,92,252,0.18), transparent 45%),
+    radial-gradient(circle at 100% 15%, rgba(255,182,39,0.12), transparent 40%),
+    var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding: 28px 16px 60px; /* mobile-first spacing */
+}
+
+/* ==========================================================================
+   3. PAGE / LAYOUT WRAPPER
+   Centers the ticket on desktop, stretches full-width on mobile.
+   ========================================================================== */
+.page{
+  width:100%;
+  max-width: 460px; /* keeps the "ticket" proportion even on desktop */
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   4. THE TICKET CARD (signature element)
+   ========================================================================== */
+.ticket{
+  position:relative;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  padding: 28px 22px 26px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+}
+
+.ticket__eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family: var(--font-body);
+  font-weight:700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.ticket__eyebrow::before{
+  content:"";
+  width:6px; height:6px;
+  border-radius:50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255,182,39,0.25);
+}
+
+.ticket__title{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, 7vw, 32px);
+  line-height: 1.1;
+  margin-top: 12px;
+  letter-spacing: -0.01em;
+}
+
+.ticket__sub{
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 10px;
+  max-width: 40ch;
+}
+
+/* Perforated tear-line between the "header" and the "form" half of the ticket,
+   with two punched notches at the card edges — the classic ticket-stub cue. */
+.ticket__perf{
+  position: relative;
+  height: 0;
+  border-top: 2px dashed var(--card-line);
+  margin: 24px -22px 24px; /* bleed to the card's outer edge */
+}
+.ticket__perf::before,
+.ticket__perf::after{
+  content:"";
+  position:absolute;
+  top:-14px;
+  width:28px; height:28px;
+  border-radius:50%;
+  background: var(--ink); /* punches a hole down to the page background */
+  border: 1px solid var(--card-line);
+}
+.ticket__perf::before{ left:-14px; }
+.ticket__perf::after{ right:-14px; }
+
+/* ==========================================================================
+   5. FORM FIELDS
+   ========================================================================== */
+form{ display:flex; flex-direction:column; gap:16px; }
+
+.field{ display:flex; flex-direction:column; gap:6px; }
+
+.field label{
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.field input,
+.field textarea{
+  width:100%;
+  background: #14161f;
+  border: 1px solid var(--card-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 16px; /* 16px minimum prevents iOS auto-zoom on focus */
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field textarea{
+  resize: vertical;
+  min-height: 90px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder{ color: #5a606f; }
+
+.field input:focus,
+.field textarea:focus{
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(124,92,252,0.25);
+}
+
+/* Error state — applied via JS by toggling the .field--error class */
+.field--error input,
+.field--error textarea{
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(255,107,107,0.18);
+}
+
+.field__error{
+  min-height: 16px;
+  font-size: 12.5px;
+  color: var(--error);
+  display:none; /* shown via JS only when a message is present */
+}
+.field--error .field__error{ display:block; }
+
+/* ==========================================================================
+   6. SUBMIT BUTTON
+   ========================================================================== */
+.submit-btn{
+  margin-top: 6px;
+  width:100%;
+  padding: 14px 18px;
+  border:none;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #1a1300;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+  cursor:pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.submit-btn:hover{ filter: brightness(1.06); }
+.submit-btn:active{ transform: translateY(1px); }
+.submit-btn:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,182,39,0.4);
+}
+
+/* ==========================================================================
+   7. SUCCESS MESSAGE
+   ========================================================================== */
+.success{
+  text-align:center;
+  padding: 26px 18px;
+  border-radius: 12px;
+  background: rgba(62,207,142,0.1);
+  border: 1px solid rgba(62,207,142,0.35);
+  color: var(--success);
+}
+.success__title{
+  font-family: var(--font-display);
+  font-weight:700;
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+.success__sub{
+  color: var(--text);
+  font-size: 13.5px;
+  opacity:0.85;
+}
+.success[hidden]{ display:none; }
+
+/* ==========================================================================
+   8. TICKET STUB FOOTER
+   ========================================================================== */
+.ticket__stub{
+  margin-top: 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ticket__stub span:last-child{
+  color: var(--text);
+  font-weight:700;
+}
+
+/* ==========================================================================
+   9. RESPONSIVE — small screens are the default above; this widens things
+      out and adds breathing room once there's room to spare.
+   ========================================================================== */
+@media (min-width: 640px){
+  body{ padding: 60px 20px; }
+  .ticket{ padding: 40px 40px 34px; }
+  .ticket__perf{ margin-left:-40px; margin-right:-40px; }
+  .ticket__title{ font-size: 36px; }
+  form{ gap: 18px; }
+}
+
+/* Respect users who've asked for less motion */
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="ticket" id="ticket">
+
+    <!-- ============ HEADER ============ -->
+    <p class="ticket__eyebrow">Pitch Night · Founder Entry</p>
+    <h1 class="ticket__title">Startup Pitch<br>Competition</h1>
+    <p class="ticket__sub">Register your team below — you'll get 60 seconds on stage to change the room's mind.</p>
+
+    <div class="ticket__perf" aria-hidden="true"></div>
+
+    <!-- ============ REGISTRATION FORM ============ -->
+    <!-- novalidate: we run our own JS validation instead of the browser's default bubbles -->
+    <form id="regForm" novalidate>
+
+      <div class="field" id="field-fullName">
+        <label for="fullName">Founder Name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Jordan Lee" autocomplete="name">
+        <span class="field__error" id="error-fullName"></span>
+      </div>
+
+      <div class="field" id="field-email">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="jordan@startup.com" autocomplete="email">
+        <span class="field__error" id="error-email"></span>
+      </div>
+
+      <div class="field" id="field-phone">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="9876543210" inputmode="numeric" autocomplete="tel" maxlength="10">
+        <span class="field__error" id="error-phone"></span>
+      </div>
+
+      <div class="field" id="field-teamName">
+        <label for="teamName">Team / Startup Name</label>
+        <input type="text" id="teamName" name="teamName" placeholder="Nimbus Labs" autocomplete="organization">
+        <span class="field__error" id="error-teamName"></span>
+      </div>
+
+      <div class="field" id="field-idea">
+        <label for="idea">Startup Idea</label>
+        <textarea id="idea" name="idea" placeholder="What are you building, and who is it for?"></textarea>
+        <span class="field__error" id="error-idea"></span>
+      </div>
+
+      <button type="submit" class="submit-btn">Reserve My Seat</button>
+    </form>
+
+    <!-- ============ SUCCESS MESSAGE (hidden until a valid submit) ============ -->
+    <div class="success" id="successMsg" hidden>
+      <div class="success__title">✅ Registration Successful!</div>
+      <div class="success__sub">Thank you for registering — check your email for your seat confirmation.</div>
+    </div>
+
+    <!-- ============ TICKET STUB FOOTER ============ -->
+    <div class="ticket__stub">
+      <span>Admit One</span>
+      <span id="seatNumber">SEAT --</span>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
